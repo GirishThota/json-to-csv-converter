@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON to CSV Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <h1>JSON to CSV Converter</h1>
+      <p>Paste JSON data, convert it to CSV, copy it, or download it instantly.</p>
+    </header>
+
+    <main class="converter-card">
+      <div class="grid-layout">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>JSON Input</h2>
+            <button id="sampleBtn" class="secondary-btn" type="button">Load Sample</button>
+          </div>
+
+          <textarea
+            id="jsonInput"
+            placeholder='Paste JSON here, e.g. [{"name":"John","age":25},{"name":"Anna","age":30}]'
+          ></textarea>
+
+          <div class="button-row">
+            <button id="convertBtn" class="primary-btn" type="button">Convert to CSV</button>
+            <button id="clearBtn" class="danger-btn" type="button">Clear</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>CSV Output</h2>
+            <div class="panel-actions">
+              <button id="copyBtn" class="secondary-btn" type="button">Copy</button>
+              <button id="downloadBtn" class="primary-btn" type="button">Download CSV</button>
+            </div>
+          </div>
+
+          <textarea
+            id="csvOutput"
+            placeholder="Your CSV output will appear here..."
+            readonly
+          ></textarea>
+        </section>
+      </div>
+
+      <section class="message-box">
+        <p id="statusMessage">Ready to convert JSON into CSV.</p>
+      </section>
+
+      <section class="info-box">
+        <h3>Supported format</h3>
+        <p>
+          Best results come from a JSON array of objects where each object has similar keys.
+        </p>
+        <pre>[
+  { "name": "John", "age": 25, "city": "New York" },
+  { "name": "Anna", "age": 30, "city": "London" }
+]</pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
